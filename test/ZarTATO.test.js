@@ -38,6 +38,30 @@ describe("ZarTATO ERC-20 Fixed Supply", function () {
   });
 
   describe("ERC-20 Standard Functions", function () {
+    it("should revert when transferring more than the balance", async function () {
+      const amount = ethers.parseUnits("1", 18);
+
+      await expect(token.connect(addr1).transfer(owner.address, amount))
+        .to.be.revertedWithCustomError(token, "ERC20InsufficientBalance")
+        .withArgs(addr1.address, 0n, amount);
+    });
+
+    it("should revert when transferring from insufficient allowance", async function () {
+      const amount = ethers.parseUnits("1", 18);
+
+      await expect(token.connect(addr1).transferFrom(owner.address, addr2.address, amount))
+        .to.be.revertedWithCustomError(token, "ERC20InsufficientAllowance")
+        .withArgs(addr1.address, 0n, amount);
+    });
+
+    it("should reject transfers to the zero address", async function () {
+      const amount = ethers.parseUnits("1", 18);
+
+      await expect(token.transfer(ethers.ZeroAddress, amount))
+        .to.be.revertedWithCustomError(token, "ERC20InvalidReceiver")
+        .withArgs(ethers.ZeroAddress);
+    });
+
     it("should transfer tokens", async function () {
       const amount = ethers.parseUnits("100", 18);
       await token.transfer(addr1.address, amount);

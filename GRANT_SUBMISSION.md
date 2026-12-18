@@ -13,7 +13,7 @@ ZarTATO is **not ready to submit**. The repository contains a simple fixed-suppl
 
 | Evidence item | Current state |
 | --- | --- |
-| Project code | Fixed-supply ERC-20 and a 17-test Hardhat suite are in this repository |
+| Project code | Fixed-supply ERC-20 with 1,000,000,000 ZRT minted once to the deployer; a Hardhat suite covers contract and readiness evidence |
 | Public demo | Static demo exists in index.html; no verified public deployment or public URL |
 | Base contract | No deployed address is recorded; Base deployment files contain zero-address placeholders |
 | Builder Code | No Builder Code or attributed transaction is recorded here; verify registration in Base Dashboard |

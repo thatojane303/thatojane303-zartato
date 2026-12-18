@@ -17,7 +17,7 @@ Status checked 2026-12-18. This repository is pre-launch; it does not represent 
 | Market data | oracle/thandi.js is a local mock only; no live market source or onchain oracle is connected |
 | Liquidity and vesting | No pool, LP lock, or vesting contract exists |
 | Security review | Not audited |
-| Tests | 17 Hardhat tests are included; run the commands below and check the PR workflow before relying on them |
+| Tests | A Hardhat suite covers ERC-20 behavior and grant-readiness evidence; run the commands below and check the PR workflow before relying on it |
 
 The full grant-readiness status and draft are in GRANT_SUBMISSION.md. Base describes its grants as selective, up to $5,000, and identifies Builder Codes as the first step toward grant eligibility. This repository alone does not establish eligibility or guarantee funding.
 
