@@ -81,8 +81,12 @@ describe("ZarTATO Full Suite", function () {
     });
 
     it("Should fulfill via mock router", async function () {
-      const reqId = await oracle.requestPriceUpdate.staticCall();
-      await oracle.requestPriceUpdate();
+      const requestTx = await oracle.requestPriceUpdate();
+      const receipt = await requestTx.wait();
+      const requestEvent = receipt.logs
+        .map((log) => oracle.interface.parseLog(log))
+        .find((event) => event.name === "PriceRequested");
+      const reqId = requestEvent.args.requestId;
       await mockRouter.simulateFulfill(await oracle.getAddress(), reqId, 5200);
       expect(await oracle.getPrice()).to.equal(5200);
     });
