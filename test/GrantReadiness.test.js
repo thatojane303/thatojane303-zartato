@@ -1,7 +1,9 @@
 const { expect } = require("chai");
 const fs = require("node:fs");
 const path = require("node:path");
+const os = require("node:os");
 const { ethers } = require("hardhat");
+const thandi = require("../oracle/thandi");
 
 const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
 const ROOT = path.resolve(__dirname, "..");
@@ -38,10 +40,38 @@ describe("Grant-readiness evidence", function () {
   it("marks the market data integration as mock-only", function () {
     const oracle = readText("oracle/thandi.js");
     const readme = readText("README.md");
+    const policy = readText("DATA_SOURCES.md");
 
     expect(oracle).to.include("local informational mock only");
     expect(oracle).to.include("source: \"example-only\"");
+    expect(oracle).to.include("24 * 60 * 60 * 1000");
     expect(readme).to.include("local mock only");
+    expect(policy).to.include("Missing, invalid, or future timestamps are treated as stale");
+  });
+
+  it("handles fresh and stale mock timestamps", function () {
+    const now = Date.UTC(2026, 11, 18, 21, 0, 0);
+    const fresh = thandi.fetchReferencePrice(now, now);
+    const staleTimestamp = now - thandi.EXAMPLE_STALE_AFTER_MS - 1;
+
+    expect(fresh.source).to.equal("example-only");
+    expect(fresh.stale).to.equal(false);
+    expect(thandi.fetchReferencePrice(staleTimestamp, now).stale).to.equal(true);
+    expect(thandi.fetchReferencePrice(now + 1, now).stale).to.equal(true);
+    expect(thandi.isReferenceDataStale(staleTimestamp, now)).to.equal(true);
+    expect(thandi.isReferenceDataStale(Number.NaN, now)).to.equal(true);
+    expect(thandi.isReferenceDataStale(now + 1, now)).to.equal(true);
+    expect(thandi.fetchReferencePrice(undefined, now).stale).to.equal(true);
+
+    const tempDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "zartato-thandi-"));
+    const tilePath = thandi.writeDashboardTile(
+      { timestamp: staleTimestamp },
+      tempDirectory
+    );
+    const tile = JSON.parse(fs.readFileSync(tilePath, "utf8"));
+    fs.rmSync(tempDirectory, { recursive: true, force: true });
+
+    expect(tile.stale).to.equal(true);
   });
 
   it("provides a pilot protocol without inventing participant results", function () {
