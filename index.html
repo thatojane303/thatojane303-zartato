@@ -142,6 +142,9 @@
             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
             Educational Experiment · Pre-Launch
           </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-500/10 border border-zinc-500/20 text-zinc-300 text-xs font-medium mb-6 ml-2">
+            No live token contract or market data
+          </div>
 
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] mb-6">
             South African<br />
@@ -604,24 +607,24 @@
         accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
         updateWalletUI();
 
-        // Try switch to Base if not already
+        // This pre-launch demo defaults to Base Sepolia, not mainnet.
         const chainId = await window.ethereum.request({ method: 'eth_chainId' });
-        if (chainId !== '0x2105') { // Base mainnet
+        if (chainId !== '0x14a34') {
           try {
             await window.ethereum.request({
               method: 'wallet_switchEthereumChain',
-              params: [{ chainId: '0x2105' }],
+              params: [{ chainId: '0x14a34' }],
             });
           } catch (switchError) {
             if (switchError.code === 4902) {
               await window.ethereum.request({
                 method: 'wallet_addEthereumChain',
                 params: [{
-                  chainId: '0x2105',
-                  chainName: 'Base',
+                  chainId: '0x14a34',
+                  chainName: 'Base Sepolia',
                   nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
-                  rpcUrls: ['https://mainnet.base.org'],
-                  blockExplorerUrls: ['https://basescan.org'],
+                  rpcUrls: ['https://sepolia.base.org'],
+                  blockExplorerUrls: ['https://sepolia.basescan.org'],
                 }],
               });
             }

@@ -4,7 +4,7 @@ ZarTATO is an educational, fixed-supply ERC-20 experiment for Base, using South 
 
 ## Current status
 
-Status checked 2026-11-09. This repository is pre-launch; it does not represent a live token or market-data product.
+Status checked 2026-12-18. This repository is pre-launch; it does not represent a live token or market-data product.
 
 | Check | Current state |
 | --- | --- |
@@ -13,13 +13,15 @@ Status checked 2026-11-09. This repository is pre-launch; it does not represent 
 | Mint and burn | Public entry points revert; no further issuance is intended |
 | Base Sepolia | No deployed contract address recorded; deployment file is still a zero-address placeholder |
 | Base mainnet | Not deployed |
-| Public product demo | No working demo verified; the previously configured Vercel URL returned 404 on 2026-11-09 |
+| Public product demo | Static educational demo in index.html; no verified public deployment |
 | Market data | oracle/thandi.js is a local mock only; no live market source or onchain oracle is connected |
 | Liquidity and vesting | No pool, LP lock, or vesting contract exists |
 | Security review | Not audited |
 | Tests | 17 Hardhat tests are included; run the commands below and check the PR workflow before relying on them |
 
 The full grant-readiness status and draft are in GRANT_SUBMISSION.md. Base describes its grants as selective, up to $5,000, and identifies Builder Codes as the first step toward grant eligibility. This repository alone does not establish eligibility or guarantee funding.
+
+See [ROADMAP.md](ROADMAP.md) for phased acceptance criteria and [DATA_SOURCES.md](DATA_SOURCES.md) for the current mock-data boundary and future-source requirements.
 
 ## Run locally
 

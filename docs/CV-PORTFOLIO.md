@@ -1,6 +1,6 @@
 # ZarTATO portfolio notes — current status
 
-**Status checked 2026-11-09:** pre-launch, not deployed. This file replaces an earlier portfolio draft that overstated BSC deployment, Chainlink integration, reserve backing, and production readiness.
+**Status checked 2026-12-18:** pre-launch, not deployed. This file replaces an earlier portfolio draft that overstated BSC deployment, Chainlink integration, reserve backing, and production readiness.
 
 ## Accurate project description
 

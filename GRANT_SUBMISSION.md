@@ -1,6 +1,6 @@
 # Base grant readiness — ZarTATO
 
-**Status:** internal draft, not submitted. **Last checked:** 2026-11-09.
+**Status:** internal draft, not submitted. **Last checked:** 2026-12-18.
 
 This document is a candid readiness assessment, not an application or an eligibility promise. Base's public builder guidance describes grants as selective, up to $5,000, lists new asset creation among the possible tracks, and says integrating a Builder Code is the first step toward grant eligibility. Check the live program page and form again before applying:
 
@@ -14,7 +14,7 @@ ZarTATO is **not ready to submit**. The repository contains a simple fixed-suppl
 | Evidence item | Current state |
 | --- | --- |
 | Project code | Fixed-supply ERC-20 and a 17-test Hardhat suite are in this repository |
-| Public demo | No working demo verified; the previously configured Vercel URL returned 404 on 2026-11-09 |
+| Public demo | Static demo exists in index.html; no verified public deployment or public URL |
 | Base contract | No deployed address is recorded; Base deployment files contain zero-address placeholders |
 | Builder Code | No Builder Code or attributed transaction is recorded here; verify registration in Base Dashboard |
 | Real market data | Not implemented; Thandi currently emits example-only mock data |
@@ -31,6 +31,8 @@ ZarTATO is an educational fixed-supply ERC-20 experiment rooted in South African
 Do not submit this paragraph as a claim that those future milestones already exist. Replace the prospective statements with demonstrated links and measurements only after they are real.
 
 ## Suggested readiness sequence
+
+Use [ROADMAP.md](ROADMAP.md) for phased acceptance criteria and [DATA_SOURCES.md](DATA_SOURCES.md) for market-data requirements.
 
 1. Build and publish a usable public product; replace the broken demo URL.
 2. Decide what user action genuinely benefits from being on Base. Do not add a token transfer only to manufacture activity.
