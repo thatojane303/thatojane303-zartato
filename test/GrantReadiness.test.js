@@ -44,6 +44,18 @@ describe("Grant-readiness evidence", function () {
     expect(readme).to.include("local mock only");
   });
 
+  it("provides a pilot protocol without inventing participant results", function () {
+    const protocol = readText("PILOT_PROTOCOL.md");
+    const results = readText("PILOT_RESULTS_TEMPLATE.md");
+
+    expect(protocol).to.include("No pilot, participant count, usage metrics, or consent records");
+    expect(protocol).to.include("No participant should be asked to purchase ZRT");
+    expect(results).to.include("**Status:** not conducted");
+    expect(results).to.include("No pilot results are available");
+    expect(results).to.include("| Consented participants | 0 | 0 | Placeholder only |");
+    expect(results).to.include("| Successful sessions | 0 | 0 | Placeholder only |");
+  });
+
   it("does not claim an audit or liquidity implementation", function () {
     const grantSubmission = readText("GRANT_SUBMISSION.md");
 
