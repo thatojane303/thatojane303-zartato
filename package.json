@@ -6,7 +6,10 @@
     "compile": "hardhat compile",
     "test": "hardhat test",
     "deploy:testnet": "hardhat run scripts/deploy.js --network baseSepolia",
-    "deploy:mainnet": "hardhat run scripts/deploy.js --network baseMainnet"
+    "deploy:mainnet": "hardhat run scripts/deploy.js --network baseMainnet",
+    "oracle:mock": "node oracle/thandi.js",
+    "check-balance:testnet": "hardhat run scripts/check-balance.js --network baseSepolia",
+    "check-balance:mainnet": "hardhat run scripts/check-balance.js --network baseMainnet"
   },
   "keywords": [
     "base",
