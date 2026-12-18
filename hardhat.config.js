@@ -1,5 +1,20 @@
 require("@nomicfoundation/hardhat-toolbox");
 require("dotenv").config();
+const { subtask } = require("hardhat/config");
+const { TASK_COMPILE_SOLIDITY_GET_SOLC_BUILD } = require("hardhat/builtin-tasks/task-names");
+
+subtask(TASK_COMPILE_SOLIDITY_GET_SOLC_BUILD).setAction(async ({ solcVersion }, hre, runSuper) => {
+  if (solcVersion === "0.8.20") {
+    return {
+      compilerPath: require.resolve("solc/soljson.js"),
+      isSolcJs: true,
+      version: solcVersion,
+      longVersion: "0.8.20+commit.a1b79de6",
+    };
+  }
+
+  return runSuper();
+});
 
 // Do not silently fall back to a publicly known or placeholder key.
 const privateKey = process.env.PRIVATE_KEY?.trim();
