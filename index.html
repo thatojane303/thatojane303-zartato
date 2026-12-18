@@ -239,6 +239,8 @@
           <span>Unit: ZAR per 10kg bag (reference)</span>
           <span>·</span>
           <span>Real ZRT price would be set only by Aerodrome DEX liquidity after launch</span>
+          <span>·</span>
+          <span id="simTimestamp">Example-only · Timestamp unavailable</span>
         </div>
       </div>
     </div>
@@ -277,7 +279,7 @@
             </li>
             <li class="flex gap-3">
               <span class="text-emerald-500 mt-0.5">✓</span>
-              <span>17 Hardhat tests covering fixed-supply rules</span>
+              <span>Hardhat tests covering fixed-supply rules and grant-readiness evidence</span>
             </li>
           </ul>
         </div>
@@ -340,7 +342,7 @@
         <div class="glass rounded-2xl p-6 card-hover">
           <div class="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center text-xl mb-4">🧪</div>
           <h3 class="font-semibold mb-2">Testing Discipline</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed">17 tests that assert name, symbol, supply, transfers, and that mint/burn always revert.</p>
+          <p class="text-sm text-zinc-400 leading-relaxed">Hardhat tests assert name, symbol, supply, transfers, fixed-supply restrictions, and grant-readiness evidence.</p>
         </div>
         <div class="glass rounded-2xl p-6 card-hover">
           <div class="w-10 h-10 rounded-xl bg-violet-500/15 flex items-center justify-center text-xl mb-4">🔄</div>
@@ -408,7 +410,7 @@
             </tr>
             <tr>
               <td class="py-3.5 text-zinc-300">Tests</td>
-              <td class="py-3.5">17 Hardhat tests included</td>
+              <td class="py-3.5">Hardhat test suite included</td>
             </tr>
           </tbody>
         </table>
@@ -577,6 +579,8 @@
       const changeEl = document.getElementById('simChange');
       changeEl.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
       changeEl.className = 'text-xs ' + (pct >= 0 ? 'text-emerald-400' : 'text-rose-400');
+      document.getElementById('simTimestamp').textContent =
+        'Example-only · ' + new Date().toISOString();
 
       drawChart();
     }
@@ -591,6 +595,8 @@
       currentPrice = Math.max(30, Math.min(70, currentPrice + (Math.random() - 0.5) * 0.4));
       prices.push(currentPrice);
     }
+    document.getElementById('simTimestamp').textContent =
+      'Example-only · ' + new Date().toISOString();
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
     setInterval(tick, 900);
