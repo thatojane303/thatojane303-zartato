@@ -18,7 +18,7 @@ ZarTATO is **not ready to submit**. The repository contains a simple fixed-suppl
 | Base contract | No deployed address is recorded; Base deployment files contain zero-address placeholders |
 | Builder Code | No Builder Code or attributed transaction is recorded here; verify registration in Base Dashboard |
 | Real market data | Not implemented; Thandi currently emits example-only mock data |
-| Users and usage | No verified product-usage metrics are included in this repository |
+| Users and usage | No verified product-usage metrics are included in this repository; the pilot protocol is documented but the pilot is not conducted |
 | Security review | Not completed |
 | Liquidity, reserves, or vesting | Not implemented; do not describe the token as backed, locked, or vested |
 

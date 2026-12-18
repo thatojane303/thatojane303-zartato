@@ -22,6 +22,7 @@ Status checked 2026-12-18. This repository is pre-launch; it does not represent 
 The full grant-readiness status and draft are in GRANT_SUBMISSION.md. Base describes its grants as selective, up to $5,000, and identifies Builder Codes as the first step toward grant eligibility. This repository alone does not establish eligibility or guarantee funding.
 
 See [ROADMAP.md](ROADMAP.md) for phased acceptance criteria and [DATA_SOURCES.md](DATA_SOURCES.md) for the current mock-data boundary and future-source requirements.
+The planned participant process is documented in [PILOT_PROTOCOL.md](PILOT_PROTOCOL.md); no pilot has been conducted.
 
 ## Run locally
 

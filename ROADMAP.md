@@ -21,6 +21,8 @@ This roadmap contains implementation milestones, not representations of complete
 
 ## Phase 3: Measured pilot
 
+Use [PILOT_PROTOCOL.md](PILOT_PROTOCOL.md) before recruitment and [PILOT_RESULTS_TEMPLATE.md](PILOT_RESULTS_TEMPLATE.md) for aggregate reporting.
+
 1. Recruit a small Gauteng participant group.
 2. Record participant consent and the study methodology.
 3. Measure successful sessions, repeat use, transactions, wallet errors, and participant feedback.
