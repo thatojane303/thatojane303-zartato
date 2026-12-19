@@ -11,8 +11,8 @@ import "@openzeppelin/contracts/access/Ownable.sol";
  * Educational community token with:
  * - Fixed supply: 1,000,000,000 ZRT
  * - No minting, no burning
- * - Price discovery via Aerodrome DEX only
- * - Thandi oracle is informational only (Discord bot display)
+ * - No liquidity, peg, or redemption implementation
+ * - Thandi mock data is informational only
  *
  * Disclaimer: Educational experiment. No intrinsic value, no yield promises.
  */

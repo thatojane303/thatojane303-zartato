@@ -41,12 +41,17 @@ describe("Grant-readiness evidence", function () {
     const oracle = readText("oracle/thandi.js");
     const readme = readText("README.md");
     const policy = readText("DATA_SOURCES.md");
+    const contract = readText("contracts/ZarTATO.sol");
+    const bot = readText("bot.js");
 
     expect(oracle).to.include("local informational mock only");
     expect(oracle).to.include("source: \"example-only\"");
     expect(oracle).to.include("24 * 60 * 60 * 1000");
     expect(readme).to.include("local mock only");
     expect(policy).to.include("Missing, invalid, or future timestamps are treated as stale");
+    expect(contract).not.to.include("Price discovery via Aerodrome");
+    expect(bot).to.include("no live price");
+    expect(bot).not.to.include("Aerodrome DEX only");
   });
 
   it("handles fresh and stale mock timestamps", function () {
