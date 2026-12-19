@@ -74,6 +74,15 @@ describe("Grant-readiness evidence", function () {
     expect(tile.stale).to.equal(true);
   });
 
+  it("keeps reference data fresh at the 24-hour limit and stale just beyond it", function () {
+    const now = Date.UTC(2026, 11, 18, 21, 0, 0);
+    const atLimit = now - thandi.EXAMPLE_STALE_AFTER_MS;
+    const beyondLimit = atLimit - 1;
+
+    expect(thandi.fetchReferencePrice(atLimit, now).stale).to.equal(false);
+    expect(thandi.fetchReferencePrice(beyondLimit, now).stale).to.equal(true);
+  });
+
   it("provides a pilot protocol without inventing participant results", function () {
     const protocol = readText("PILOT_PROTOCOL.md");
     const results = readText("PILOT_RESULTS_TEMPLATE.md");
