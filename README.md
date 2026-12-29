@@ -34,6 +34,14 @@ Use Node.js 22. Install the locked dependencies and run the compiler and tests:
 
 The test and compile commands do not require a private key.
 
+Other repository scripts:
+
+- `npm run test:grant` runs the grant-readiness evidence checks.
+- `npm run oracle:mock` writes an example-only Thandi tile with stale-data status.
+- `npm run check-balance:testnet` or `npm run check-balance:mainnet` prints the configured wallet balance; both require `PRIVATE_KEY`.
+
+`bot.js` is an older Discord example. It is not part of the documented local setup and `discord.js` is not an installed dependency.
+
 ## Base Sepolia deployment
 
 Deployment is manual and requires a funded test wallet. Copy .env.example to .env and set PRIVATE_KEY locally; never commit .env or paste a private key into an issue, PR, or chat. Then run npm run deploy:testnet. The optional GitHub workflow also requires an explicit confirmation input.
