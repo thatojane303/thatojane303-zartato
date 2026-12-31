@@ -61,7 +61,14 @@ export default async function TicketPage() {
               it like a ticket. Your wallet address is never required to attend.
             </Flash>
             <div style={{ marginTop: 'var(--base-size-8)' }}>
-              <WithdrawButton />
+              {registration.ticket_status === 'checked_in' ? (
+                <Text size="small" style={{ color: 'var(--fgColor-muted)' }}>
+                  Checked-in registrations are kept for attendance records and
+                  can no longer be withdrawn from this page.
+                </Text>
+              ) : (
+                <WithdrawButton />
+              )}
             </div>
           </>
         ) : (

@@ -101,6 +101,7 @@ export function OrganizerConsole({ rows }: { rows: Registration[] }) {
           {
             header: 'Registered',
             field: 'created_at',
+            sortBy: true,
             renderCell: (row: Registration) => (
               <Text size="small" style={{ color: 'var(--fgColor-muted)' }}>
                 {formatDate(row.created_at)}

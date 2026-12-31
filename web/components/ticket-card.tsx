@@ -4,6 +4,7 @@ import {
   TICKET_STATUS_META,
   formatDate,
   seatCode,
+  shortenWallet,
   type Registration,
 } from '@/lib/registrations'
 
@@ -23,7 +24,10 @@ function Field({
       </Text>
       <Text
         weight="semibold"
-        style={monospace ? { fontFamily: 'var(--fontStack-monospace)' } : undefined}
+        style={{
+          overflowWrap: 'anywhere',
+          ...(monospace ? { fontFamily: 'var(--fontStack-monospace)' } : null),
+        }}
       >
         {value}
       </Text>
@@ -84,7 +88,11 @@ export function TicketCard({ registration }: { registration: Registration }) {
           <Field label="Seat code" value={seatCode(registration.id)} monospace />
           <Field
             label="Wallet"
-            value={registration.wallet_address ?? 'Not provided'}
+            value={
+              registration.wallet_address
+                ? shortenWallet(registration.wallet_address)
+                : 'Not provided'
+            }
             monospace={Boolean(registration.wallet_address)}
           />
           <Field label="Registered" value={formatDate(registration.created_at)} />

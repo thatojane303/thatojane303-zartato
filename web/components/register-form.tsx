@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useActionState, useState } from 'react'
 import NextLink from 'next/link'
 import {
   Button,
@@ -10,7 +10,7 @@ import {
   TextInput,
 } from '@primer/react'
 import { Flash } from '@primer/react/deprecated'
-import { KeyIcon, PersonIcon } from '@primer/octicons-react'
+import { KeyIcon, PersonIcon } from '@/components/icons'
 import { registerForWorkshop, type RegisterState } from '@/lib/actions'
 
 const initialState: RegisterState = { error: null }
@@ -21,6 +21,9 @@ type RegisterFormProps = {
 }
 
 export function RegisterForm({ email, suggestedName }: RegisterFormProps) {
+  const [fullName, setFullName] = useState(suggestedName)
+  const [walletAddress, setWalletAddress] = useState('')
+  const [consent, setConsent] = useState(false)
   const [state, formAction, isPending] = useActionState(
     registerForWorkshop,
     initialState,
@@ -45,7 +48,8 @@ export function RegisterForm({ email, suggestedName }: RegisterFormProps) {
             leadingVisual={PersonIcon}
             placeholder="e.g. Thato Jane"
             maxLength={120}
-            defaultValue={suggestedName}
+            value={fullName}
+            onChange={(event) => setFullName(event.target.value)}
           />
           <FormControl.Caption>
             The name an organiser will match at the door.
@@ -62,6 +66,8 @@ export function RegisterForm({ email, suggestedName }: RegisterFormProps) {
             placeholder="0x…"
             spellCheck={false}
             autoComplete="off"
+            value={walletAddress}
+            onChange={(event) => setWalletAddress(event.target.value)}
           />
           <FormControl.Caption>
             A public address only, and only if you already use an EVM wallet.
@@ -70,7 +76,11 @@ export function RegisterForm({ email, suggestedName }: RegisterFormProps) {
         </FormControl>
 
         <FormControl required>
-          <Checkbox name="consent" />
+          <Checkbox
+            name="consent"
+            checked={consent}
+            onChange={(event) => setConsent(event.target.checked)}
+          />
           <FormControl.Label>
             I consent to taking part in this educational session
           </FormControl.Label>
