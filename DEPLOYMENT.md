@@ -25,8 +25,8 @@ The local compile and tests do not require PRIVATE_KEY.
 1. Put the test wallet's PRIVATE_KEY in the local .env file, or configure it as the PRIVATE_KEY secret for the manual Base Sepolia GitHub workflow.
 2. Optionally set BASE_SEPOLIA_RPC; the default is the public Base Sepolia RPC.
 3. Run npm run deploy:testnet, or manually dispatch Deploy to Base Sepolia and type base-sepolia in the confirmation field.
-4. Verify the printed address and transaction on BaseScan. The deployment script writes a local deployment.json file, which is ignored by git.
-5. Update deployments/base-sepolia.json only after independently verifying the chain, contract, supply, and address.
+4. Verify the printed address and transaction on BaseScan. The deployment script checks onchain bytecode and total supply, writes a local deployment.json file (ignored by git), and records the address and transaction in deployments/base-sepolia.json.
+5. Confirm the recorded address, chain, contract, and supply on BaseScan before setting `verified` to true.
 
 Do not commit private keys or deployment secrets. Do not paste them into pull requests, issues, or chat.
 
